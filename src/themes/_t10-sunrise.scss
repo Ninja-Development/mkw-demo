@@ -1,0 +1,322 @@
+// 10. Sunrise: friendly and warm. Category list beside the hero, mirrored product page.
+@use 'mixins' as *;
+
+html[data-theme='10'] {
+  --bg: #fff7f0;
+  --surface: #fff;
+  --surface-2: #ffeee0;
+  --text: #33211a;
+  --muted: #85706a;
+  --accent: #d9480f;
+  --accent-text: #fff;
+  --line: #f4dfd0;
+  --radius: 16px;
+  --font: Urbanist, sans-serif;
+  --gap: 18px;
+  --card-min: 260px;
+  --sunrise: linear-gradient(105deg, #c92a5b, #d9480f 55%, #e8710a);
+
+  @include sticky-header;
+
+  h1,
+  h2 {
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+  .site-header {
+    background: var(--surface);
+    box-shadow: 0 8px 24px -18px rgb(120 50 20 / 45%);
+  }
+  .announce {
+    background: #33211a;
+    color: #ffd8bd;
+    a {
+      color: #ffd8bd;
+    }
+  }
+  .util {
+    background: var(--sunrise);
+    color: #fff;
+    a,
+    .cart-button {
+      color: #fff;
+      font-weight: 700;
+    }
+    .theme-picker button {
+      background: #ffffff2e;
+      color: #fff;
+      border: 0;
+    }
+    .theme-picker button.active {
+      background: #fff;
+      color: var(--accent);
+    }
+    .cart-count {
+      background: #fff;
+      color: var(--accent);
+    }
+  }
+  .masthead {
+    padding-block: 14px 8px;
+    @include bleed(1280px);
+  }
+  .search input {
+    width: min(420px, 50vw);
+    border-radius: 40px;
+    background: var(--bg);
+  }
+  .search button {
+    border: 0;
+    border-radius: 40px;
+    background: var(--sunrise);
+    color: #fff;
+    font-weight: 700;
+    padding-inline: 22px;
+  }
+  .menu {
+    border: 0;
+    @include wide {
+      .menu-list {
+        justify-content: flex-start;
+        gap: 6px;
+        padding-bottom: 8px;
+        @include bleed(1280px);
+      }
+    }
+  }
+  .menu-top {
+    font-weight: 700;
+    font-size: 15px;
+    border-radius: 40px;
+    padding: 8px 14px;
+    &:hover {
+      background: var(--surface-2);
+      color: var(--accent);
+      text-decoration: none;
+    }
+  }
+
+  .btn {
+    border: 0;
+    border-radius: 40px;
+    background: var(--sunrise);
+    padding: 11px 24px;
+    font-weight: 800;
+  }
+  .btn.ghost {
+    background: var(--surface-2);
+    color: var(--accent);
+  }
+  .page {
+    width: min(1328px, 100%);
+  }
+  .page.narrow {
+    width: min(880px, 100%);
+  }
+  .page-title {
+    font-size: clamp(32px, 4vw, 48px);
+  }
+
+  .home {
+    gap: 56px;
+    section > h2 {
+      font-size: 32px;
+    }
+  }
+  .home .hero {
+    background: var(--sunrise);
+    color: #fff;
+    border-radius: 28px;
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    align-content: center;
+    text-align: center;
+    h1 {
+      font-size: clamp(36px, 4.6vw, 66px);
+    }
+    p {
+      font-size: 18px;
+    }
+    .btn {
+      background: #fff;
+      color: var(--accent);
+    }
+    .hero-image {
+      width: min(460px, 100%);
+      height: 300px;
+      background: #fff;
+      border-radius: 24px;
+      padding: 20px;
+    }
+    .hero-nav button {
+      color: #fff;
+    }
+    @include narrow {
+      padding: 22px;
+    }
+  }
+  .tiles a {
+    border: 0;
+    box-shadow: 0 10px 24px -18px rgb(120 50 20 / 50%);
+    &:hover {
+      background: var(--surface-2);
+      text-decoration: none;
+    }
+  }
+  // Department list down the left, hero beside it.
+  @include wide {
+    .home {
+      display: grid;
+      grid-template-columns: 300px minmax(0, 1fr);
+      column-gap: 24px;
+      > section {
+        grid-column: 1 / -1;
+      }
+      > .hero {
+        grid-area: 1 / 2;
+      }
+      > .home-categories {
+        grid-area: 1 / 1;
+        background: var(--surface);
+        border-radius: 28px;
+        padding: 18px 12px;
+        h2 {
+          font-size: 20px;
+          text-align: left;
+          padding-inline: 10px;
+          margin: 0 0 8px;
+        }
+        .lead {
+          display: none;
+        }
+        .tiles {
+          grid-template-columns: minmax(0, 1fr);
+          gap: 2px;
+          a {
+            flex-direction: row;
+            align-items: center;
+            gap: 12px;
+            padding: 5px 10px;
+            text-align: left;
+            box-shadow: none;
+            border-radius: 12px;
+          }
+          img {
+            width: 40px;
+            flex: none;
+            border-radius: 10px;
+            border: 1px solid var(--line);
+            padding: 3px;
+          }
+          .tile-label {
+            margin: 0;
+            font-size: 14.5px;
+          }
+          .tile-cta {
+            display: none;
+          }
+        }
+      }
+    }
+  }
+  .features li {
+    background: var(--surface);
+    border-radius: 24px;
+    &:nth-child(1) {
+      background: #ffe3d1;
+    }
+    &:nth-child(2) {
+      background: #fff0c2;
+    }
+    &:nth-child(3) {
+      background: #dcf2e6;
+    }
+    &:nth-child(4) {
+      background: #fde0ea;
+    }
+    .btn.ghost {
+      background: #fff;
+    }
+  }
+  .info-cards li,
+  .platforms li {
+    background: var(--surface);
+    border: 0;
+    border-radius: 24px;
+  }
+
+  .card {
+    border: 0;
+    border-radius: 24px;
+    box-shadow: 0 14px 32px -24px rgb(120 50 20 / 55%);
+    transition: translate 0.2s;
+    &:hover {
+      translate: 0 -4px;
+    }
+  }
+  .card-media {
+    margin: 10px 10px 0;
+    border-radius: 18px;
+    overflow: hidden;
+    border: 1px solid var(--line);
+  }
+  .card-media img {
+    padding: 16px;
+  }
+  .card-title {
+    font-size: 16px;
+    font-weight: 700;
+  }
+  .card .price {
+    color: var(--accent);
+    font-size: 20px;
+    font-weight: 800;
+  }
+  .card-actions {
+    .more {
+      display: none;
+    }
+    .btn {
+      flex: 1;
+    }
+  }
+
+  // Buying details on the left, pictures on the right.
+  .pdp {
+    @include wide {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+      grid-template-areas: 'crumbs crumbs' 'info gallery' 'extra gallery' 'tabs tabs' 'related related' 'bar bar';
+      column-gap: 36px;
+    }
+  }
+  .pdp-main-image img {
+    border-radius: 28px;
+    padding: 28px;
+  }
+  .pdp-info,
+  .pdp-tabs,
+  .totals,
+  .bulk {
+    background: var(--surface);
+    border: 0;
+    border-radius: 24px;
+    padding: 24px;
+  }
+  .site-footer {
+    background: #33211a;
+    color: #fff;
+    @include bleed(1280px);
+    a,
+    button {
+      color: #ffc29b;
+    }
+    .newsletter .btn {
+      color: #fff;
+    }
+  }
+
+  .pdp-main-image img {
+    max-height: 500px;
+    object-fit: contain;
+  }
+}

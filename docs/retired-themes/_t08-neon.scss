@@ -1,0 +1,160 @@
+// 8. Neon: synthwave night. Menu is a bottom dock; categories and related items scroll sideways.
+@use 'mixins' as *;
+
+html[data-theme='8'] {
+  --bg: #12062b;
+  --surface: #1e0c42;
+  --surface-2: #28125a;
+  --text: #f4eaff;
+  --muted: #b39bdc;
+  --accent: #ff3fb4;
+  --accent-text: #1b0012;
+  --line: #4a2a8a;
+  --radius: 14px;
+  --font: 'Exo 2', sans-serif;
+  --font-head: Orbitron, sans-serif;
+  --shadow: 0 0 22px rgb(255 63 180 / 35%);
+  --card-min: 240px;
+  color-scheme: dark;
+
+  body {
+    background: linear-gradient(180deg, #12062b 0%, #2a0b52 60%, #12062b 100%) fixed;
+  }
+  h1,
+  h2 {
+    text-transform: uppercase;
+    text-shadow: 0 0 18px #ff3fb4aa;
+  }
+  .util {
+    background: transparent;
+    border-bottom: 1px solid #38e8ff;
+    box-shadow: 0 0 14px #38e8ff66;
+  }
+  .announce {
+    color: #38e8ff;
+    border: 0;
+    a {
+      color: #38e8ff;
+    }
+  }
+  .masthead {
+    justify-content: center;
+    flex-direction: column;
+  }
+  .brand em {
+    text-shadow: 0 0 12px var(--accent);
+  }
+  .menu {
+    @include wide {
+      position: fixed;
+      bottom: 14px;
+      left: 50%;
+      translate: -50%;
+      width: max-content;
+      max-width: calc(100% - 220px);
+      border: 1px solid var(--accent);
+      border-radius: 40px;
+      background: #1e0c42f2;
+      box-shadow: var(--shadow);
+      padding: 4px 12px;
+      .menu-panel {
+        top: auto;
+        bottom: calc(100% + 4px);
+        max-height: 65vh;
+      }
+    }
+  }
+  .page {
+    @include wide {
+      padding-bottom: 120px;
+    }
+  }
+  .site-footer {
+    @include wide {
+      padding-bottom: 110px;
+    }
+  }
+  .buy-bar {
+    @include wide {
+      bottom: 84px;
+    }
+  }
+  .btn {
+    box-shadow: var(--shadow);
+    text-transform: uppercase;
+  }
+  .btn.ghost {
+    border-color: #38e8ff;
+    color: #38e8ff;
+    box-shadow: 0 0 12px #38e8ff55;
+  }
+  .hero {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    text-align: center;
+    background:
+      linear-gradient(transparent 60%, #ff3fb433),
+      repeating-linear-gradient(90deg, #38e8ff22 0 1px, transparent 1px 60px), var(--surface);
+    border: 1px solid var(--line);
+    .hero-image {
+      width: min(420px, 100%);
+      height: 260px;
+      background: #fff;
+      border-radius: 20px;
+      box-shadow: var(--shadow);
+    }
+  }
+  // Sideways rails.
+  .home-categories .tiles,
+  .pdp-related .product-grid {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding: 8px 4px 18px;
+    > * {
+      flex: 0 0 230px;
+      scroll-snap-align: start;
+    }
+  }
+  .tiles a:hover,
+  .card:hover {
+    border-color: var(--accent);
+    box-shadow: var(--shadow);
+  }
+  // Text laid over the picture.
+  .product-grid .card {
+    position: relative;
+  }
+  .card-media img {
+    aspect-ratio: 3 / 4;
+    padding: 12px 12px 120px;
+  }
+  .card-body {
+    position: absolute;
+    inset: auto 0 52px;
+    background: linear-gradient(transparent, #12062bf2 30%);
+    padding-top: 40px;
+  }
+  .card-actions {
+    padding-block: 10px;
+    height: 52px;
+    flex-wrap: nowrap;
+    .btn {
+      padding: 6px 10px;
+      font-size: 12px;
+    }
+  }
+  .stock {
+    color: #5dffb0;
+  }
+  .pdp {
+    @include wide {
+      grid-template-areas: 'crumbs crumbs' 'gallery info' 'extra extra' 'tabs tabs' 'related related' 'bar bar';
+    }
+  }
+  .bulk ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 40px;
+  }
+}

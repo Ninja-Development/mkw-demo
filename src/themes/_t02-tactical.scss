@@ -1,0 +1,136 @@
+// 2. Tactical: dark command console. Menu is a permanent left column, cut corners.
+@use 'mixins' as *;
+
+html[data-theme='2'] {
+  --bg: #0d100c;
+  --surface: #151a13;
+  --surface-2: #1c2319;
+  --text: #dfe6d3;
+  --muted: #8f9b82;
+  --accent: #ffb000;
+  --accent-text: #141200;
+  --line: #35402d;
+  --radius: 0px;
+  --media-bg: #e9ece4;
+  --font: 'Chakra Petch', sans-serif;
+  --card-min: 230px;
+  color-scheme: dark;
+
+  @include side-menu(left, 270px);
+
+  body {
+    background-image:
+      linear-gradient(rgb(255 255 255 / 3%) 1px, transparent 1px),
+      linear-gradient(90deg, rgb(255 255 255 / 3%) 1px, transparent 1px);
+    background-size: 32px 32px;
+  }
+  h1,
+  h2,
+  h3,
+  .menu-top,
+  .btn {
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+  .util {
+    border-bottom: 2px solid var(--accent);
+  }
+  .announce {
+    background: repeating-linear-gradient(135deg, #ffb000 0 14px, #151a13 14px 28px);
+    border: 0;
+    > * {
+      background: #151a13;
+      color: var(--accent);
+      padding: 2px 14px;
+    }
+  }
+  .menu {
+    background: var(--surface);
+    @include wide {
+      border-right: 1px solid var(--line);
+    }
+  }
+  .menu-top {
+    color: var(--accent);
+    border-top: 1px solid var(--line);
+  }
+  .page-title {
+    border-left: 8px solid var(--accent);
+    padding-left: 14px;
+  }
+  .btn,
+  .card,
+  .tiles a,
+  .features li,
+  .info-cards li {
+    clip-path: polygon(
+      0 0,
+      calc(100% - 14px) 0,
+      100% 14px,
+      100% 100%,
+      14px 100%,
+      0 calc(100% - 14px)
+    );
+  }
+  .hero {
+    grid-template-columns: 2fr 3fr;
+    border: 1px solid var(--line);
+    background: linear-gradient(110deg, #1c2319 45%, #2b351f 45%);
+    .hero-copy {
+      order: 2;
+    }
+    .hero-nav {
+      order: 3;
+    }
+    .hero-image {
+      background: var(--media-bg);
+    }
+    @include narrow {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+  .home section > h2 {
+    text-align: left;
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 8px;
+  }
+  .home .lead {
+    text-align: left;
+  }
+  .home-new {
+    order: -1;
+  }
+  .hero {
+    order: -2;
+  }
+  .tiles a {
+    flex-direction: row;
+    align-items: center;
+    text-align: left;
+    img {
+      width: 72px;
+    }
+    .tile-label {
+      margin: 0;
+      flex: 1;
+    }
+    .tile-cta {
+      display: none;
+    }
+  }
+  .tiles {
+    grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+    gap: 8px;
+  }
+  .stock {
+    color: #8fe36a;
+    &::before {
+      content: '● ';
+    }
+  }
+  .pdp {
+    @include wide {
+      grid-template-areas: 'crumbs crumbs' 'info gallery' 'extra gallery' 'tabs tabs' 'related related' 'bar bar';
+    }
+  }
+}

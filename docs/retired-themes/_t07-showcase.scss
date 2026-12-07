@@ -1,0 +1,285 @@
+// 7. Showcase: image-led. Centred brand, edge-to-edge split hero, large overlay tiles.
+@use 'mixins' as *;
+
+html[data-theme='7'] {
+  --bg: #fff;
+  --surface: #fff;
+  --surface-2: #f6f2ee;
+  --text: #181412;
+  --muted: #736a64;
+  --accent: #d8432b;
+  --line: #eae4de;
+  --radius: 4px;
+  --font: 'Space Grotesk', sans-serif;
+  --gap: 24px;
+  --card-min: 300px;
+
+  h1,
+  h2 {
+    letter-spacing: -0.035em;
+  }
+
+  .util {
+    background: var(--text);
+    color: #fff;
+    font-size: 13px;
+    a,
+    .cart-button {
+      color: #fff;
+    }
+    .theme-picker button {
+      background: transparent;
+      color: #fff;
+      border-color: #ffffff40;
+    }
+    .theme-picker button.active {
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+  }
+  .announce {
+    background: var(--accent);
+    color: #fff;
+    border: 0;
+    a {
+      color: #fff;
+    }
+  }
+  .masthead {
+    padding: 22px 32px 10px;
+    @include wide {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      .brand {
+        grid-column: 2;
+        font-size: 32px;
+      }
+      .search {
+        grid-column: 3;
+        justify-self: end;
+        input {
+          width: 210px;
+        }
+      }
+    }
+  }
+  .brand img {
+    display: none;
+  }
+  .search input {
+    border-width: 0 0 2px;
+    border-color: var(--text);
+    border-radius: 0;
+  }
+  .search button {
+    border: 0;
+    font-weight: 600;
+  }
+  .menu {
+    border-top: 0;
+  }
+  .menu-top {
+    text-transform: uppercase;
+    font-size: 12.5px;
+    letter-spacing: 0.08em;
+    padding: 14px 20px;
+  }
+
+  .btn {
+    border-radius: 0;
+    padding: 13px 28px;
+    text-transform: uppercase;
+    font-size: 13px;
+    letter-spacing: 0.06em;
+  }
+  .btn.ghost {
+    border-color: var(--text);
+  }
+  .page-title {
+    font-size: clamp(36px, 5vw, 64px);
+  }
+
+  .page.home {
+    width: 100%;
+    padding: 0;
+    gap: 0;
+    > section {
+      padding-block: 64px;
+      @include bleed(1320px);
+    }
+    > section:nth-of-type(even) {
+      background: var(--surface-2);
+    }
+    section > h2 {
+      font-size: clamp(30px, 4vw, 48px);
+    }
+  }
+  .page.home > .hero {
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+    padding: 0;
+    min-height: 540px;
+    border-radius: 0;
+    background: var(--surface-2);
+    .hero-copy {
+      grid-area: 1 / 1;
+      padding: 40px clamp(20px, 6vw, 96px);
+    }
+    h1 {
+      font-size: clamp(44px, 6.5vw, 96px);
+      line-height: 0.98;
+    }
+    .hero-image {
+      grid-area: 1 / 2 / span 2;
+      width: 100%;
+      height: 100%;
+      max-height: 540px;
+      background: #fff;
+      padding: 40px;
+    }
+    .hero-nav {
+      grid-area: 2 / 1;
+      justify-content: flex-start;
+      padding: 0 clamp(20px, 6vw, 96px) 24px;
+    }
+    @include narrow {
+      grid-template-columns: minmax(0, 1fr);
+      .hero-copy,
+      .hero-image,
+      .hero-nav {
+        grid-area: auto;
+      }
+      .hero-image {
+        height: 280px;
+      }
+    }
+  }
+  .home-categories .tiles {
+    grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+    gap: 12px;
+  }
+  .tiles a {
+    position: relative;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    overflow: hidden;
+    img {
+      aspect-ratio: 4 / 5;
+      padding: 28px 28px 90px;
+      border-radius: 0;
+      transition: scale 0.3s;
+    }
+    &:hover img {
+      scale: 1.05;
+    }
+    .tile-label,
+    .tile-cta {
+      position: absolute;
+      left: 0;
+      right: 0;
+      text-align: left;
+      padding-inline: 20px;
+      background: var(--text);
+      color: #fff;
+    }
+    .tile-label {
+      bottom: 28px;
+      margin: 0;
+      padding-top: 14px;
+      font-size: 19px;
+    }
+    .tile-cta {
+      bottom: 0;
+      height: 28px;
+      color: #ffb4a6;
+    }
+  }
+  .tiles li {
+    box-shadow: 0 0 0 1px var(--line);
+  }
+  .features li,
+  .info-cards li {
+    background: var(--surface);
+    border-top: 3px solid var(--accent);
+    border-radius: 0;
+  }
+
+  .card {
+    border: 0;
+  }
+  .card-media {
+    background: var(--surface-2);
+    overflow: hidden;
+    img {
+      aspect-ratio: 4 / 5;
+      mix-blend-mode: multiply;
+      padding: 24px;
+      transition: scale 0.3s;
+    }
+  }
+  .card:hover .card-media img {
+    scale: 1.06;
+  }
+  .card-body {
+    padding: 14px 0 8px;
+  }
+  .card-title {
+    font-size: 18px;
+    font-weight: 500;
+  }
+  .card-actions {
+    padding: 0;
+    .btn {
+      flex: 1;
+      background: transparent;
+      color: var(--text);
+      border-color: var(--text);
+      &:hover {
+        background: var(--text);
+        color: #fff;
+      }
+    }
+    .more {
+      display: none;
+    }
+  }
+
+  .pdp {
+    @include wide {
+      grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+      column-gap: 56px;
+    }
+  }
+  .pdp-main-image img {
+    background: var(--surface-2);
+    mix-blend-mode: multiply;
+    aspect-ratio: 4 / 5;
+    padding: 32px;
+  }
+  .pdp-info h1 {
+    font-size: clamp(30px, 3.4vw, 48px);
+  }
+  .site-footer {
+    background: var(--text);
+    color: #fff;
+    @include bleed(1320px);
+    a,
+    button {
+      color: #ffb4a6;
+    }
+    .newsletter .btn {
+      color: #fff;
+    }
+  }
+
+  .pdp-main-image {
+    background: var(--surface-2);
+  }
+  .pdp-main-image img {
+    background: transparent;
+    aspect-ratio: 1;
+    max-height: 640px;
+    object-fit: contain;
+  }
+}

@@ -1,0 +1,207 @@
+// 6. Midnight: refined dark tech. Hairline borders, gradient light, bento categories.
+@use 'mixins' as *;
+
+html[data-theme='6'] {
+  --bg: #08090d;
+  --surface: #101219;
+  --surface-2: #151822;
+  --text: #eef0f6;
+  --muted: #9aa1b4;
+  --accent: #8b7cff;
+  --accent-text: #0b0820;
+  --line: #242836;
+  --radius: 12px;
+  --media-bg: #fff;
+  --font: Manrope, sans-serif;
+  --gap: 16px;
+  --card-min: 260px;
+  color-scheme: dark;
+
+  @include sticky-header;
+
+  h1,
+  h2 {
+    font-weight: 800;
+    letter-spacing: -0.03em;
+  }
+  .site-header {
+    background: #08090de6;
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--line);
+  }
+  .announce {
+    background: linear-gradient(90deg, transparent, #8b7cff33, #35d6ed33, transparent);
+  }
+  .util {
+    background: transparent;
+    border-bottom: 1px solid var(--line);
+    font-size: 13px;
+  }
+  .masthead {
+    padding-block: 12px;
+    @include bleed;
+  }
+  .search input {
+    width: min(380px, 50vw);
+    background: var(--surface-2);
+  }
+  .search button {
+    background: var(--surface-2);
+  }
+  .menu {
+    border: 0;
+    @include wide {
+      .menu-list {
+        justify-content: flex-start;
+        @include bleed;
+      }
+    }
+  }
+  .menu-top {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--muted);
+    padding: 10px 14px;
+    border-bottom: 2px solid transparent;
+    &:hover {
+      color: var(--text);
+      border-bottom-color: var(--accent);
+      text-decoration: none;
+    }
+  }
+
+  .btn {
+    border: 0;
+    background: linear-gradient(100deg, #a595ff, #5fe0f2);
+    font-weight: 800;
+  }
+  .btn.ghost {
+    background: var(--surface-2);
+    color: var(--text);
+    box-shadow: inset 0 0 0 1px var(--line);
+  }
+  .page-title {
+    font-size: clamp(30px, 4vw, 46px);
+  }
+  .home {
+    gap: 64px;
+    section > h2 {
+      font-size: 30px;
+    }
+  }
+  .home .hero {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    text-align: center;
+    padding: 56px 24px 24px;
+    border: 1px solid var(--line);
+    border-radius: 28px;
+    background:
+      radial-gradient(600px 300px at 20% 0%, #8b7cff40, transparent),
+      radial-gradient(600px 300px at 85% 100%, #35d6ed30, transparent), var(--surface);
+    h1 {
+      font-size: clamp(40px, 6vw, 76px);
+      background: linear-gradient(100deg, #fff 20%, #a595ff, #5fe0f2);
+      background-clip: text;
+      color: transparent;
+    }
+    p {
+      color: var(--muted);
+      font-size: 18px;
+    }
+    .hero-image {
+      width: min(520px, 100%);
+      height: 280px;
+      background: #fff;
+      border-radius: 20px;
+      box-shadow: 0 30px 80px -20px #8b7cff88;
+    }
+  }
+  .home-categories .tiles {
+    @include wide {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      li:first-child {
+        grid-area: span 2 / span 2;
+      }
+      li:nth-child(2) {
+        grid-column: span 2;
+      }
+      li:nth-child(2) a {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        img {
+          width: 45%;
+        }
+        .tile-label {
+          margin: 0;
+        }
+        .tile-cta {
+          display: none;
+        }
+      }
+    }
+  }
+  .tiles a,
+  .features li,
+  .info-cards li,
+  .platforms li {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    transition: border-color 0.2s;
+    &:hover {
+      border-color: var(--accent);
+    }
+  }
+  .tiles a {
+    border-radius: 20px;
+  }
+
+  .card {
+    border-radius: 18px;
+    padding: 8px;
+    transition:
+      transform 0.2s,
+      box-shadow 0.2s;
+    &:hover {
+      transform: translateY(-4px);
+      box-shadow:
+        0 0 0 1px var(--accent),
+        0 20px 50px -20px #8b7cffaa;
+    }
+  }
+  .card-media img {
+    border-radius: 12px;
+  }
+  .card-body {
+    padding: 14px 8px;
+  }
+  .card-actions {
+    padding: 0 8px 8px;
+  }
+  .stock {
+    color: #4ade9a;
+  }
+
+  .pdp-main-image img {
+    border-radius: 22px;
+    box-shadow: 0 30px 80px -30px #35d6ed77;
+  }
+  .pdp-info,
+  .pdp-extra .bulk,
+  .pdp-tabs,
+  .totals {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    padding: 24px;
+  }
+  .site-footer {
+    background: var(--bg);
+    border-top: 1px solid var(--line);
+    @include bleed;
+  }
+  .site-footer .newsletter .btn {
+    color: var(--accent-text);
+  }
+}

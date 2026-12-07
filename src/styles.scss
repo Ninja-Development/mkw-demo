@@ -1,0 +1,29 @@
+@use '@angular/material' as mat;
+@use 'themes/base';
+@use 'themes/t01-storefront';
+@use 'themes/t02-tactical';
+@use 'themes/t03-studio';
+@use 'themes/t04-market';
+@use 'themes/t05-glass';
+@use 'themes/t06-midnight';
+@use 'themes/t07-boutique';
+@use 'themes/t08-cobalt';
+@use 'themes/t09-nordic';
+@use 'themes/t10-sunrise';
+
+// Material 3 defaults. Each version overrides the system variables (themes/_base.scss).
+html {
+  @include mat.theme(
+    (
+      color: (
+        primary: mat.$azure-palette,
+        tertiary: mat.$blue-palette,
+      ),
+      typography: (
+        plain-family: var(--font, Roboto),
+        brand-family: var(--font, Roboto),
+      ),
+      density: 0,
+    )
+  );
+}

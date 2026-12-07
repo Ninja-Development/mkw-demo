@@ -1,0 +1,176 @@
+// 5. Glass: soft aurora. Floating pill menu, round category bubbles, frosted panels.
+@use 'mixins' as *;
+
+html[data-theme='5'] {
+  --bg: #e9e7ff;
+  --surface: #ffffffd9;
+  --surface-2: #ffffff8c;
+  --text: #241d4a;
+  --muted: #5d567f;
+  --accent: #5b35d5;
+  --line: #ffffffcc;
+  --radius: 22px;
+  --font: Outfit, sans-serif;
+  --shadow: 0 10px 40px rgb(76 51 170 / 18%);
+  --gap: 26px;
+  --card-min: 240px;
+
+  body {
+    background: linear-gradient(135deg, #ffd9ec 0%, #dcd6ff 45%, #c9f3ee 100%) fixed;
+  }
+  .util,
+  .mini-cart,
+  .card,
+  .tiles a,
+  .features li,
+  .info-cards li,
+  .totals,
+  .panel,
+  .bulk,
+  .buy-bar,
+  .post-card,
+  .platforms li {
+    backdrop-filter: blur(14px);
+    border: 1px solid #fff;
+    box-shadow: var(--shadow);
+  }
+  .util {
+    margin: 12px 16px 0;
+    border-radius: 40px;
+  }
+  .announce {
+    border: 0;
+    font-size: 14px;
+  }
+  .masthead {
+    justify-content: center;
+    gap: 40px;
+  }
+  .search input,
+  .search button {
+    border-radius: 30px;
+  }
+  .menu {
+    position: sticky;
+    top: 10px;
+    justify-self: center;
+    border: 1px solid #fff;
+    border-radius: 40px;
+    background: #ffffffe6;
+    box-shadow: var(--shadow);
+    padding: 4px 8px;
+    @include narrow {
+      position: relative;
+      justify-self: stretch;
+      border-radius: var(--radius);
+      margin: 0 12px;
+    }
+  }
+  .menu-top {
+    border-radius: 30px;
+    padding: 9px 16px;
+    &:hover {
+      background: var(--accent);
+      color: #fff;
+      text-decoration: none;
+    }
+  }
+  .menu-panel {
+    background: #fff;
+  }
+  .btn,
+  .theme-picker button,
+  .pager button {
+    border-radius: 30px;
+  }
+  .btn {
+    background: linear-gradient(90deg, #5b35d5, #b0359e);
+    border: 0;
+  }
+  .btn.ghost {
+    background: #fff;
+    color: var(--accent);
+  }
+  .hero {
+    background: var(--surface-2);
+    border: 1px solid #fff;
+    box-shadow: var(--shadow);
+    border-radius: 48px;
+    .hero-copy {
+      order: 2;
+    }
+    .hero-nav {
+      order: 3;
+    }
+    .hero-image {
+      justify-self: center;
+      width: 320px;
+      height: 320px;
+      border-radius: 50%;
+      background: #fff;
+      padding: 40px;
+      box-shadow: var(--shadow);
+      max-width: 100%;
+    }
+  }
+  .home-categories .tiles {
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    a {
+      background: transparent;
+      border: 0;
+      box-shadow: none;
+      backdrop-filter: none;
+    }
+    img {
+      border-radius: 50%;
+      padding: 18px;
+      box-shadow: var(--shadow);
+    }
+    .tile-cta {
+      display: none;
+    }
+  }
+  .hero {
+    order: -3;
+  }
+  .home-categories {
+    order: -2;
+  }
+  .home-info {
+    order: -1;
+  }
+  .card-media {
+    padding: 12px 12px 0;
+    img {
+      border-radius: 18px;
+    }
+  }
+  .card-actions .more {
+    display: none;
+  }
+  .card-actions .btn {
+    flex: 1;
+  }
+  .page-title {
+    text-align: center;
+    font-weight: 300;
+    font-size: 38px;
+  }
+  .pdp {
+    @include wide {
+      grid-template-columns: 1.2fr 0.8fr;
+    }
+  }
+  .pdp-info,
+  .pdp-tabs {
+    background: var(--surface);
+    border-radius: var(--radius);
+    padding: 26px;
+    box-shadow: var(--shadow);
+  }
+  .site-footer {
+    margin: 0 16px 16px;
+    border-radius: 32px;
+    border: 1px solid #fff;
+  }
+}

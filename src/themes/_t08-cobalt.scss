@@ -1,0 +1,260 @@
+// 8. Cobalt: crisp and trustworthy. Blue header, categories overlapping the hero, sideways product cards.
+@use 'mixins' as *;
+
+html[data-theme='8'] {
+  --bg: #f4f6fc;
+  --surface: #fff;
+  --surface-2: #eaeefb;
+  --text: #101a3a;
+  --muted: #5d6685;
+  --accent: #2149e8;
+  --accent-text: #fff;
+  --line: #dfe4f3;
+  --radius: 12px;
+  --font: 'Plus Jakarta Sans', sans-serif;
+  --gap: 16px;
+  --card-min: 240px;
+
+  @include sticky-header;
+
+  h1,
+  h2 {
+    font-weight: 800;
+    letter-spacing: -0.025em;
+  }
+  .site-header {
+    background: var(--accent);
+    color: #fff;
+    a.brand,
+    .menu-toggle,
+    .menu-top {
+      color: #fff;
+    }
+  }
+  .announce {
+    background: #0e1c5c;
+    color: #fff;
+    a {
+      color: #fff;
+    }
+  }
+  .util {
+    background: var(--surface);
+    color: var(--text);
+    font-size: 13px;
+    padding-block: 6px;
+  }
+  .masthead {
+    padding-block: 14px;
+    @include bleed;
+  }
+  .brand em {
+    color: #b9c8ff;
+  }
+  .search input {
+    width: min(440px, 50vw);
+    border: 0;
+    color: var(--text);
+  }
+  .search button {
+    background: #0e1c5c;
+    border-color: #0e1c5c;
+    color: #fff;
+    font-weight: 700;
+  }
+  .menu {
+    border: 0;
+    border-top: 1px solid #ffffff2e;
+    @include wide {
+      .menu-list {
+        justify-content: space-between;
+        @include bleed;
+      }
+    }
+  }
+  .menu-top {
+    font-size: 14px;
+    padding: 12px 8px;
+  }
+  .menu-panel {
+    color: var(--text);
+  }
+
+  .btn {
+    font-weight: 700;
+  }
+  .btn.ghost {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+  .page-title {
+    font-size: 34px;
+  }
+
+  .page.home {
+    width: 100%;
+    padding: 0 0 56px;
+    gap: 56px;
+    > section {
+      width: min(1240px, calc(100% - 48px));
+      margin-inline: auto;
+    }
+    @include narrow {
+      > section {
+        width: calc(100% - 24px);
+      }
+    }
+  }
+  .page.home > .hero {
+    width: 100%;
+    border-radius: 0;
+    grid-template-columns: 1fr 1fr;
+    background: linear-gradient(160deg, #2149e8, #0e1c5c);
+    color: #fff;
+    min-height: 440px;
+    padding-block: 32px 110px;
+    @include bleed;
+    h1 {
+      font-size: clamp(34px, 5vw, 60px);
+    }
+    .btn {
+      background: #fff;
+      border-color: #fff;
+      color: var(--accent);
+    }
+    .hero-image {
+      height: 280px;
+      background: #fff;
+      border-radius: 20px;
+      padding: 20px;
+    }
+    .hero-nav {
+      justify-content: flex-start;
+      button {
+        color: #fff;
+      }
+    }
+    @include narrow {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+  // Lifted over the bottom of the hero.
+  .page.home > .home-categories {
+    position: relative;
+    margin-top: -136px;
+    background: var(--surface);
+    border-radius: 20px;
+    padding: 28px;
+    box-shadow: 0 24px 48px -24px rgb(14 28 92 / 35%);
+    @include narrow {
+      padding: 16px;
+    }
+  }
+  .tiles {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    a {
+      border: 0;
+      background: var(--surface-2);
+      padding: 10px;
+      font-size: 13.5px;
+      transition: translate 0.2s;
+      &:hover {
+        translate: 0 -4px;
+        text-decoration: none;
+      }
+    }
+    .tile-cta {
+      display: none;
+    }
+    @include narrow {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  .features,
+  .info-cards {
+    li {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-left: 5px solid var(--accent);
+    }
+  }
+  .home .features {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    @include narrow {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+  .platforms li {
+    background: var(--surface);
+  }
+
+  // Picture on the left, details on the right.
+  .product-grid {
+    grid-template-columns: repeat(auto-fill, minmax(min(420px, 100%), 1fr));
+  }
+  .product-grid .card {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    grid-template-rows: 1fr auto;
+    transition:
+      border-color 0.2s,
+      box-shadow 0.2s;
+    &:hover {
+      border-color: var(--accent);
+      box-shadow: 0 14px 30px -16px rgb(33 73 232 / 45%);
+    }
+    .card-media {
+      grid-row: 1 / 3;
+      align-self: center;
+      padding: 10px;
+    }
+    .card-body {
+      justify-content: center;
+      padding: 18px 16px 8px;
+    }
+    .card-actions {
+      justify-content: flex-start;
+      gap: 14px;
+      padding: 0 16px 18px;
+    }
+  }
+
+  .pdp {
+    background: var(--surface);
+    border-radius: 20px;
+    padding: 26px;
+    @include wide {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+      column-gap: 44px;
+    }
+    @include narrow {
+      padding: 14px;
+    }
+  }
+  .pdp-main-image img {
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 20px;
+  }
+  .bulk {
+    background: var(--surface-2);
+    border: 0;
+  }
+  .totals {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-top: 5px solid var(--accent);
+  }
+  .site-footer {
+    background: #0e1c5c;
+    color: #fff;
+    @include bleed;
+    a,
+    button {
+      color: #b9c8ff;
+    }
+    .newsletter .btn {
+      color: #fff;
+    }
+  }
+}

@@ -1,0 +1,90 @@
+@mixin wide {
+  @media (min-width: 901px) {
+    @content;
+  }
+}
+
+@mixin narrow {
+  @media (max-width: 900px) {
+    @content;
+  }
+}
+
+// A header that stays on screen. The announcement sits on top and scrolls away.
+@mixin sticky-header {
+  .app {
+    display: flex;
+    flex-direction: column;
+  }
+  main {
+    flex: 1 0 auto;
+  }
+  .site-header {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: 'announce' 'util' 'masthead' 'menu';
+    position: sticky;
+    top: -34px;
+    z-index: 30;
+    @include narrow {
+      position: static;
+    }
+  }
+  .announce {
+    height: 34px;
+    padding-block: 6px;
+    overflow: hidden;
+    white-space: nowrap;
+    font-size: 13px;
+    border: 0;
+  }
+}
+
+// Lets a section's background run edge to edge while its content stays centred.
+@mixin bleed($max: 1240px) {
+  padding-inline: max(24px, calc((100% - #{$max}) / 2));
+  @include narrow {
+    padding-inline: 14px;
+  }
+}
+
+// The menu as an always-open column beside the page. $side is left or right.
+@mixin side-menu($side, $width) {
+  @include wide {
+    .app {
+      grid-template-rows: auto auto auto 1fr auto;
+
+      @if $side == left {
+        grid-template-columns: $width minmax(0, 1fr);
+        grid-template-areas: 'util util' 'announce announce' 'masthead masthead' 'menu main' 'footer footer';
+      } @else {
+        grid-template-columns: minmax(0, 1fr) $width;
+        grid-template-areas: 'util util' 'announce announce' 'masthead masthead' 'main menu' 'footer footer';
+      }
+    }
+    .menu {
+      border: 0;
+    }
+    .menu-list {
+      flex-direction: column;
+      flex-wrap: nowrap;
+      justify-content: flex-start;
+      position: sticky;
+      top: 0;
+      max-height: 100vh;
+      overflow: auto;
+      padding: 12px 0 24px;
+    }
+    .menu-item .menu-panel,
+    .menu-item:last-child .menu-panel {
+      display: block;
+      position: static;
+      min-width: 0;
+      max-height: none;
+      border: 0;
+      box-shadow: none;
+      background: transparent;
+      padding: 0 18px 10px 30px;
+    }
+  }
+}

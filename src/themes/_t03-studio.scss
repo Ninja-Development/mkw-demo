@@ -1,0 +1,239 @@
+// 3. Studio: quiet premium minimalism. One-row header, centred showpiece hero, airy grid.
+@use 'mixins' as *;
+
+html[data-theme='3'] {
+  --bg: #fff;
+  --surface: #fff;
+  --surface-2: #f5f5f7;
+  --text: #1d1d1f;
+  --muted: #6e6e73;
+  --accent: #0066cc;
+  --line: #e3e3e8;
+  --radius: 18px;
+  --media-bg: #fff;
+  --font: Inter, sans-serif;
+  --gap: 20px;
+  --card-min: 270px;
+
+  @include sticky-header;
+
+  h1,
+  h2 {
+    font-weight: 600;
+    letter-spacing: -0.025em;
+  }
+
+  .site-header {
+    background: #fffffff2;
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--line);
+
+    @media (min-width: 1200px) {
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      grid-template-areas: 'announce announce announce' 'util util util' 'brand menu search';
+      .masthead {
+        display: contents;
+      }
+      .brand {
+        grid-area: brand;
+        align-self: center;
+        padding-left: 32px;
+      }
+      .search {
+        grid-area: search;
+        align-self: center;
+        padding-right: 32px;
+        input {
+          width: 190px;
+        }
+      }
+    }
+  }
+  .announce {
+    background: var(--surface-2);
+  }
+  .util {
+    background: transparent;
+    padding: 6px 32px;
+    font-size: 12.5px;
+    border-bottom: 1px solid var(--line);
+  }
+  .brand {
+    font-size: 18px;
+    img {
+      display: none;
+    }
+    em {
+      color: var(--text);
+    }
+  }
+  .menu {
+    border: 0;
+    align-self: center;
+  }
+  .menu-top {
+    font-weight: 400;
+    font-size: 14px;
+    padding: 18px 13px;
+  }
+  .search input,
+  .search button {
+    border-radius: 30px;
+    background: var(--surface-2);
+    border-color: transparent;
+  }
+
+  .btn {
+    border-radius: 30px;
+    font-weight: 500;
+  }
+  .btn.ghost {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+  .page-title {
+    font-size: clamp(32px, 4.5vw, 52px);
+    text-align: center;
+    margin-block: 12px 28px;
+  }
+
+  .page.home {
+    width: 100%;
+    padding: 0 0 56px;
+    gap: 72px;
+    > section {
+      @include bleed(1180px);
+    }
+    section > h2 {
+      font-size: clamp(28px, 3.4vw, 40px);
+    }
+  }
+  .home .hero {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    text-align: center;
+    border-radius: 0;
+    padding-block: 56px 24px;
+    h1 {
+      font-size: clamp(40px, 6.5vw, 80px);
+      margin-bottom: 0.2em;
+    }
+    p {
+      font-size: 20px;
+      color: var(--muted);
+    }
+    .hero-image {
+      width: min(640px, 100%);
+      height: 340px;
+      border-radius: 32px;
+      padding: 16px;
+    }
+  }
+  .home-categories .tiles {
+    grid-auto-flow: column;
+    grid-template-columns: none;
+    grid-auto-columns: 230px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding-bottom: 16px;
+    li {
+      scroll-snap-align: start;
+    }
+  }
+  .tiles a {
+    background: var(--surface-2);
+    border: 0;
+    border-radius: 24px;
+    padding: 18px;
+    .tile-cta::after {
+      content: ' ›';
+    }
+  }
+  .home .features {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    li {
+      min-height: 220px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+    }
+    li:nth-child(1),
+    li:nth-child(4) {
+      background: #101012;
+      color: #fff;
+      .btn {
+        color: #fff;
+        border-color: #fff;
+      }
+    }
+    @include narrow {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+  .platforms li {
+    border: 0;
+    background: var(--surface-2);
+    border-radius: 30px;
+  }
+
+  .card {
+    border: 0;
+    text-align: center;
+    background: transparent;
+  }
+  .card-media img {
+    background: var(--surface-2);
+    mix-blend-mode: multiply;
+    border-radius: 24px;
+    padding: 24px;
+  }
+  .card-body {
+    align-items: center;
+  }
+  .card-title {
+    font-size: 16px;
+    font-weight: 500;
+  }
+  .card-actions {
+    justify-content: center;
+  }
+
+  .pdp {
+    @include wide {
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+      column-gap: 64px;
+    }
+  }
+  .pdp-main-image img {
+    border: 1px solid var(--line);
+    border-radius: 28px;
+    padding: 24px;
+  }
+  .pdp-info h1 {
+    font-size: 36px;
+  }
+  .bulk {
+    border: 0;
+    background: var(--surface-2);
+  }
+  .site-footer {
+    font-size: 13px;
+    @include bleed(1180px);
+  }
+
+  // Photos have white backgrounds; multiplying lets them sit on the tinted panels.
+  .card-media {
+    background: var(--surface-2);
+    border-radius: 24px;
+  }
+  .card-media img,
+  .home .hero .hero-image {
+    background: transparent;
+    mix-blend-mode: multiply;
+  }
+  .site-footer .newsletter .btn {
+    color: #fff;
+  }
+}

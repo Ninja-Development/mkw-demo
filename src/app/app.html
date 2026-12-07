@@ -1,0 +1,211 @@
+<button type="button" class="skip" (click)="skip(main)">Skip to content</button>
+
+<header class="site-header">
+  <div class="util">
+    <a class="util-phone" [href]="'tel:' + company.tel">{{ company.phone }}</a>
+    <span class="demo-flag" title="No real orders or messages are sent">Demo</span>
+    <div class="theme-picker" role="group" aria-label="Choose a design version">
+      <span class="theme-label">Version</span>
+      @for (t of themes; track t.id) {
+        <button
+          type="button"
+          [class.active]="theme.current() === t.id"
+          [attr.aria-pressed]="theme.current() === t.id"
+          [attr.aria-label]="'Version ' + t.id + ': ' + t.name"
+          [title]="t.name"
+          (click)="theme.select(t.id)"
+        >
+          {{ t.id }}
+        </button>
+      }
+    </div>
+    <div class="util-actions">
+      <a routerLink="/shop">Shop</a>
+      <a routerLink="/my-account">My account</a>
+      <button
+        type="button"
+        class="cart-button"
+        [attr.aria-expanded]="store.miniOpen()"
+        (click)="store.miniOpen.set(!store.miniOpen())"
+      >
+        <span class="cart-total">{{ rand(store.cart()?.subtotal ?? 0) }}</span>
+        <span class="cart-count">{{ store.cart()?.count ?? 0 }}</span> Cart
+      </button>
+    </div>
+  </div>
+
+  <div class="announce">
+    @switch (announcement()) {
+      @case (0) {
+        <button type="button" (click)="info.open('hours')">
+          We are <strong>{{ open() ? 'Open' : 'Closed' }}</strong> (Business and Support Hours)
+        </button>
+      }
+      @case (1) {
+        <button type="button" (click)="info.open('delivery')">
+          Free delivery above R800 (via Pudo/TCG Kiosk)
+        </button>
+      }
+      @case (2) {
+        <a routerLink="/product-download">Download our complete pricelist</a>
+      }
+      @default {
+        <span>Vouchers cannot be applied to on sale items</span>
+      }
+    }
+  </div>
+
+  <div class="masthead">
+    <a class="brand" routerLink="/">
+      <img [src]="company.logo" alt="" onerror="this.style.display = 'none'" />
+      <span>My Kleine <em>Winkel</em></span>
+    </a>
+    <form class="search" role="search" (submit)="search($event, q.value)">
+      <input #q type="search" placeholder="Search..." aria-label="Search products" />
+      <button type="submit">Search</button>
+    </form>
+  </div>
+
+  <nav class="menu" [class.open]="menuOpen()" aria-label="Main">
+    <button
+      type="button"
+      class="menu-toggle"
+      [attr.aria-expanded]="menuOpen()"
+      (click)="menuOpen.set(!menuOpen())"
+    >
+      Menu
+    </button>
+    <ul class="menu-list">
+      @for (item of menu; track item.label) {
+        <li class="menu-item" [class.open]="openItem() === item.label">
+          @if (item.children) {
+            <button
+              type="button"
+              class="menu-top"
+              [attr.aria-expanded]="openItem() === item.label"
+              (click)="toggle(item.label)"
+            >
+              {{ item.label }}
+            </button>
+            <div class="menu-panel">
+              <ul>
+                @if (item.url) {
+                  <li>
+                    <a [routerLink]="item.url">All {{ item.label }}</a>
+                  </li>
+                }
+                @for (child of item.children; track child.label) {
+                  <li>
+                    <a [routerLink]="child.url">{{ child.label }}</a>
+                    @if (child.children) {
+                      <ul>
+                        @for (leaf of child.children; track leaf.label) {
+                          <li>
+                            <a [routerLink]="leaf.url">{{ leaf.label }}</a>
+                          </li>
+                        }
+                      </ul>
+                    }
+                  </li>
+                }
+              </ul>
+            </div>
+          } @else {
+            <a class="menu-top" [routerLink]="item.url">{{ item.label }}</a>
+          }
+        </li>
+      }
+    </ul>
+  </nav>
+</header>
+
+<main id="content" #main tabindex="-1">
+  <router-outlet />
+</main>
+
+<footer class="site-footer">
+  <ul class="footer-links">
+    <li><a routerLink="/">Home</a></li>
+    <li><a routerLink="/about-us">About Us</a></li>
+    <li><button type="button" (click)="info.open('order')">How to Order</button></li>
+    <li><button type="button" (click)="info.open('payment')">Payment Method</button></li>
+    <li><button type="button" (click)="info.open('delivery')">Delivery Method</button></li>
+    <li><button type="button" (click)="info.open('hours')">Support Hours</button></li>
+    <li><button type="button" (click)="info.open('company')">Company Details</button></li>
+    <li><button type="button" (click)="info.open('address')">Our Address</button></li>
+    <li><a routerLink="/terms-and-conditions">Terms &amp; Conditions</a></li>
+    <li><a routerLink="/refund_returns">Returns &amp; Refund Policy</a></li>
+    <li><a routerLink="/product-download">Price List</a></li>
+  </ul>
+  <div class="footer-subscribe">
+    <a
+      class="verified"
+      href="https://www.businessgradingcouncilsa.com/MY-KLEINE-WINKEL"
+      target="_blank"
+      rel="noopener"
+      >✓ Verified Business</a
+    >
+    <app-newsletter />
+  </div>
+  <div class="footer-base">
+    <p>Copyright © {{ company.name }}</p>
+    <ul>
+      @for (s of social; track s.label) {
+        <li>
+          <a [href]="s.url" target="_blank" rel="noopener">{{ s.label }}</a>
+        </li>
+      }
+    </ul>
+  </div>
+</footer>
+
+@if (store.miniOpen()) {
+  <div class="scrim" aria-hidden="true" (click)="store.miniOpen.set(false)"></div>
+  <aside class="mini-cart" aria-label="Your basket">
+    <header>
+      <h2>Your basket</h2>
+      <button type="button" aria-label="Close basket" (click)="store.miniOpen.set(false)">×</button>
+    </header>
+    @let cart = store.cart();
+    @if (cart?.lines?.length) {
+      <ul>
+        @for (line of cart!.lines; track line.key) {
+          <li>
+            <img [src]="line.image" alt="" />
+            <div>
+              <a [routerLink]="['/product', line.slug]">{{ line.name }}</a>
+              <small>{{ line.options.join(', ') }}</small>
+              <span>{{ line.quantity }} × {{ rand(line.unitPrice) }}</span>
+            </div>
+            <button
+              type="button"
+              [attr.aria-label]="'Remove ' + line.name"
+              (click)="store.remove(line.key)"
+            >
+              ×
+            </button>
+          </li>
+        }
+      </ul>
+      <p class="mini-total">
+        <span>Subtotal</span> <strong>{{ rand(cart!.subtotal) }}</strong>
+      </p>
+      <div class="mini-actions">
+        <a class="btn ghost" routerLink="/basket">View basket</a>
+        <a class="btn" routerLink="/checkout">Checkout</a>
+      </div>
+    } @else {
+      <p>Your basket is currently empty.</p>
+    }
+  </aside>
+}
+
+@if (showChat()) {
+  <a class="whatsapp" [href]="whatsApp()" target="_blank" rel="noopener">
+    <span class="whatsapp-hint">Hello, How may we help you?</span>
+    <span class="whatsapp-icon">WhatsApp</span>
+  </a>
+}
+@if (showTop()) {
+  <button type="button" class="to-top" aria-label="Back to top" (click)="toTop()">↑</button>
+}

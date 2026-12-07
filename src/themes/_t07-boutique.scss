@@ -1,0 +1,287 @@
+// 7. Boutique: warm, elegant retail. Serif headings, overlapping hero card, circular categories.
+@use 'mixins' as *;
+
+html[data-theme='7'] {
+  --bg: #fbf8f4;
+  --surface: #fff;
+  --surface-2: #f3ece4;
+  --text: #262130;
+  --muted: #756d7a;
+  --accent: #6f2c4b;
+  --accent-text: #fff;
+  --line: #e8ded4;
+  --radius: 2px;
+  --font: Jost, sans-serif;
+  --font-head: 'Instrument Serif', serif;
+  --gap: 28px;
+  --card-min: 250px;
+
+  h1,
+  h2 {
+    font-weight: 400;
+    line-height: 1.05;
+  }
+  .util {
+    background: var(--accent);
+    color: #fff;
+    font-size: 13px;
+    a,
+    .cart-button {
+      color: #fff;
+    }
+    .theme-picker button {
+      background: transparent;
+      color: #fff;
+      border-color: #ffffff45;
+      border-radius: 50%;
+    }
+    .theme-picker button.active {
+      background: #fff;
+      color: var(--accent);
+    }
+    .cart-count {
+      background: #fff;
+      color: var(--accent);
+    }
+  }
+  .announce {
+    background: var(--surface-2);
+    border: 0;
+    font-size: 13.5px;
+  }
+  .masthead {
+    padding: 22px 32px 12px;
+    @include wide {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      .brand {
+        grid-area: 1 / 2;
+      }
+      .search {
+        grid-area: 1 / 1;
+        justify-self: start;
+        input {
+          width: 220px;
+        }
+      }
+    }
+  }
+  .brand {
+    font-size: 36px;
+    font-weight: 400;
+  }
+  .search input {
+    background: transparent;
+    border-width: 0 0 1px;
+    border-radius: 0;
+  }
+  .search button {
+    border: 0;
+    color: var(--accent);
+  }
+  .menu {
+    border-block: 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .menu-top {
+    font-weight: 400;
+    font-size: 15px;
+    padding: 12px 22px;
+    &:hover {
+      color: var(--accent);
+      text-decoration: none;
+    }
+  }
+
+  .btn {
+    border-radius: 40px;
+    font-weight: 500;
+    padding: 11px 28px;
+  }
+  .btn.ghost {
+    border-color: var(--text);
+  }
+  .page-title {
+    font-size: clamp(40px, 5vw, 62px);
+    text-align: center;
+  }
+
+  .home {
+    gap: 80px;
+    section > h2 {
+      font-size: clamp(34px, 4.4vw, 52px);
+    }
+  }
+  // The picture fills the right side and the words sit on a card laid over its edge.
+  .home .hero {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    grid-template-rows: 1fr auto;
+    gap: 0;
+    padding: 0;
+    background: transparent;
+    .hero-image {
+      grid-area: 1 / 4 / 3 / -1;
+      height: 480px;
+      padding: 40px 40px 40px 120px;
+      background: #fff;
+    }
+    .hero-copy {
+      grid-area: 1 / 1 / 2 / 7;
+      position: relative;
+      align-self: center;
+      background: var(--surface-2);
+      padding: 44px;
+    }
+    h1 {
+      font-size: clamp(42px, 5.4vw, 76px);
+    }
+    .hero-nav {
+      grid-area: 2 / 1 / 3 / 4;
+      position: relative;
+      justify-content: flex-start;
+    }
+    @include narrow {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: none;
+      .hero-image,
+      .hero-copy,
+      .hero-nav {
+        grid-area: auto;
+      }
+      .hero-image {
+        height: 280px;
+        padding: 20px;
+      }
+      .hero-copy {
+        padding: 24px;
+      }
+    }
+  }
+  .tiles {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    a {
+      background: transparent;
+      border: 0;
+      padding: 0;
+    }
+    img {
+      border-radius: 50%;
+      border: 1px solid var(--line);
+      padding: 24px;
+      transition: border-color 0.2s;
+    }
+    a:hover img {
+      border-color: var(--accent);
+    }
+    .tile-label {
+      margin-top: 4px;
+      font-weight: 500;
+    }
+    .tile-cta {
+      display: none;
+    }
+    @include narrow {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      img {
+        padding: 16px;
+      }
+    }
+  }
+  .features li,
+  .info-cards li {
+    text-align: center;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    padding: 36px 24px;
+  }
+  .features h3 {
+    font: 400 26px var(--font-head);
+  }
+  .platforms li {
+    background: var(--surface);
+    border-radius: 40px;
+  }
+  .home-pricelist {
+    background: var(--accent);
+    color: #fff;
+    padding: 56px 24px;
+    .btn {
+      background: #fff;
+      border-color: #fff;
+      color: var(--accent);
+    }
+  }
+
+  .card {
+    border: 0;
+    background: transparent;
+    text-align: center;
+    overflow: visible;
+  }
+  .card-media {
+    background: #fff;
+    border: 1px solid var(--line);
+  }
+  .card-media img {
+    aspect-ratio: 4 / 5;
+    padding: 24px;
+  }
+  .card-body {
+    align-items: center;
+    padding: 16px 8px 10px;
+  }
+  .card-title {
+    font: 400 21px / 1.2 var(--font-head);
+  }
+  .card-actions {
+    justify-content: center;
+    .more {
+      display: none;
+    }
+    .btn {
+      background: transparent;
+      color: var(--accent);
+      &:hover {
+        background: var(--accent);
+        color: #fff;
+        filter: none;
+      }
+    }
+  }
+
+  .pdp {
+    @include wide {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      column-gap: 64px;
+    }
+  }
+  .pdp-main-image img {
+    background: #fff;
+    border: 1px solid var(--line);
+    padding: 32px;
+  }
+  .pdp-info h1 {
+    font-size: clamp(34px, 4vw, 52px);
+  }
+  .totals,
+  .bulk {
+    background: var(--surface-2);
+    border: 0;
+    padding: 24px;
+  }
+  .site-footer {
+    @include bleed;
+    .newsletter .btn {
+      color: #fff;
+    }
+  }
+
+  @include narrow {
+    .brand {
+      font-size: 27px;
+    }
+    .brand img {
+      height: 34px;
+    }
+  }
+}

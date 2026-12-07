@@ -1,0 +1,328 @@
+// 10. Pulse: bold and energetic. Full-width mega menu, giant type, mosaic categories.
+@use 'mixins' as *;
+
+html[data-theme='10'] {
+  --bg: #fff;
+  --surface: #fff;
+  --surface-2: #f2f2f4;
+  --text: #0e0e12;
+  --muted: #62626c;
+  --accent: #5528ff;
+  --line: #e6e6ea;
+  --radius: 16px;
+  --font: Sora, sans-serif;
+  --gap: 16px;
+  --card-min: 250px;
+  --lime: #c8ff3d;
+
+  @include sticky-header;
+
+  body {
+    font-size: 14px;
+  }
+  h1,
+  h2 {
+    font-weight: 800;
+    letter-spacing: -0.04em;
+  }
+  .site-header {
+    background: #0e0e12;
+    color: #fff;
+    a.brand,
+    .cart-button,
+    .util a,
+    .menu-toggle {
+      color: #fff;
+    }
+  }
+  .announce {
+    background: var(--lime);
+    color: #0e0e12;
+    font-weight: 700;
+    a {
+      color: #0e0e12;
+    }
+  }
+  .util {
+    background: transparent;
+    border-bottom: 1px solid #ffffff1f;
+    font-size: 12.5px;
+    .theme-picker button {
+      background: transparent;
+      color: #fff;
+      border-color: #ffffff30;
+      border-radius: 8px;
+    }
+    .theme-picker button.active {
+      background: var(--lime);
+      border-color: var(--lime);
+      color: #0e0e12;
+    }
+    .cart-count {
+      background: var(--lime);
+      color: #0e0e12;
+    }
+  }
+  .masthead {
+    padding-block: 12px;
+  }
+  .brand em {
+    color: var(--lime);
+  }
+  .search input {
+    background: #ffffff14;
+    border-color: transparent;
+    color: #fff;
+    border-radius: 30px;
+  }
+  .search button {
+    background: var(--lime);
+    border-color: var(--lime);
+    color: #0e0e12;
+    border-radius: 30px;
+    font-weight: 700;
+  }
+  .menu {
+    border: 0;
+  }
+  .menu-top {
+    color: #fff;
+    font-size: 13px;
+    &:hover {
+      color: var(--lime);
+      text-decoration: none;
+    }
+  }
+  .menu-panel,
+  .menu-panel a {
+    color: var(--text);
+  }
+  @include wide {
+    .menu-list {
+      justify-content: flex-start;
+      padding-inline: 12px;
+    }
+    .menu-item {
+      position: static;
+    }
+    .menu-item .menu-panel,
+    .menu-item:last-child .menu-panel {
+      left: 0;
+      right: 0;
+      border: 0;
+      border-bottom: 6px solid var(--lime);
+      border-radius: 0;
+      padding: 24px 32px;
+      > ul {
+        columns: 4 220px;
+      }
+      > ul > li {
+        break-inside: avoid;
+        margin-bottom: 10px;
+        font-weight: 600;
+      }
+      ul ul {
+        font-weight: 400;
+      }
+    }
+  }
+
+  .btn {
+    border-radius: 40px;
+    font-weight: 700;
+    padding: 11px 24px;
+  }
+  .btn.ghost {
+    border: 2px solid var(--text);
+  }
+  .page-title {
+    font-size: clamp(36px, 5.5vw, 72px);
+  }
+
+  .page.home {
+    width: 100%;
+    padding: 0 0 48px;
+    gap: 56px;
+    > section {
+      @include bleed(1280px);
+    }
+    section > h2 {
+      text-align: left;
+      font-size: clamp(30px, 4.4vw, 56px);
+    }
+    .lead {
+      text-align: left;
+    }
+  }
+  .page.home > .hero {
+    grid-template-columns: 7fr 5fr;
+    min-height: 480px;
+    border-radius: 0 0 48px 48px;
+    background: radial-gradient(circle at 78% 50%, #7a4dff, #3a12c9 55%, #1a0766);
+    color: #fff;
+    padding-block: 40px;
+    h1 {
+      font-size: clamp(44px, 7vw, 104px);
+      line-height: 0.95;
+      text-transform: uppercase;
+    }
+    .btn {
+      background: var(--lime);
+      border-color: var(--lime);
+      color: #0e0e12;
+    }
+    .hero-image {
+      height: 340px;
+      background: #fff;
+      border-radius: 50% 50% 50% 8px;
+      padding: 56px;
+    }
+    .hero-nav {
+      justify-content: flex-start;
+      button {
+        color: var(--lime);
+      }
+    }
+    @include narrow {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+  .page.home > .home-reviews {
+    background: var(--lime);
+    padding-block: 36px;
+    h2 {
+      margin-bottom: 16px;
+    }
+    .platforms {
+      justify-content: flex-start;
+    }
+    .platforms li {
+      background: #0e0e12;
+      color: #fff;
+      border: 0;
+      border-radius: 40px;
+      a {
+        color: #fff;
+      }
+    }
+  }
+  .home-categories .tiles {
+    @include wide {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      li:nth-child(1),
+      li:nth-child(6),
+      li:nth-child(7),
+      li:nth-child(12) {
+        grid-column: span 2;
+      }
+    }
+  }
+  .tiles a {
+    border: 0;
+    border-radius: 28px;
+    background: var(--surface-2);
+    text-align: left;
+    padding: 16px;
+    img {
+      aspect-ratio: auto;
+      height: 220px;
+      border-radius: 18px;
+    }
+    .tile-label {
+      font-size: 17px;
+    }
+    .tile-cta {
+      color: var(--accent);
+      font-weight: 700;
+    }
+    &:hover {
+      background: var(--lime);
+      text-decoration: none;
+    }
+  }
+  .features li,
+  .info-cards li {
+    border-radius: 28px;
+  }
+  .home .features li:first-child {
+    background: var(--accent);
+    color: #fff;
+    .btn {
+      color: #fff;
+      border-color: #fff;
+    }
+  }
+
+  .card {
+    border: 0;
+    background: var(--surface-2);
+    border-radius: 28px;
+    padding: 10px;
+  }
+  .card-media img {
+    border-radius: 20px;
+    padding: 14px;
+  }
+  .card-body {
+    padding: 14px 8px;
+    gap: 6px;
+  }
+  .card-title {
+    font-size: 14px;
+    font-weight: 600;
+  }
+  .card .price:not(.sale) {
+    align-self: flex-start;
+    background: var(--lime);
+    border-radius: 30px;
+    padding: 2px 12px;
+    font-size: 15px;
+  }
+  .card-actions {
+    padding: 0 6px 6px;
+    .more {
+      display: none;
+    }
+    .btn {
+      flex: 1;
+      background: #0e0e12;
+      border-color: #0e0e12;
+      color: #fff;
+      &:hover {
+        background: var(--accent);
+      }
+    }
+  }
+
+  .pdp-main-image img {
+    background: #fff;
+    border: 12px solid var(--surface-2);
+    border-radius: 36px;
+  }
+  .pdp-info {
+    background: var(--surface-2);
+    border-radius: 36px;
+    padding: 30px;
+    h1 {
+      font-size: clamp(26px, 3vw, 42px);
+    }
+    .price {
+      font-size: 32px;
+    }
+  }
+  .site-footer {
+    background: #0e0e12;
+    color: #fff;
+    border-radius: 48px 48px 0 0;
+    @include bleed(1280px);
+    a,
+    button {
+      color: var(--lime);
+    }
+    .newsletter .btn {
+      background: var(--lime);
+      border-color: var(--lime);
+      color: #0e0e12;
+    }
+  }
+}

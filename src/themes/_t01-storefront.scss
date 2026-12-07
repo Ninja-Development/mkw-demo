@@ -1,0 +1,78 @@
+// 1. Storefront: bright retail. Horizontal mega menu, split hero, card grid.
+html[data-theme='1'] {
+  --bg: #fff;
+  --surface-2: #f4f6fb;
+  --text: #14213d;
+  --accent: #c2570a;
+  --radius: 10px;
+  --font: Poppins, sans-serif;
+
+  .util {
+    background: #f4a644;
+    color: #14213d;
+    a {
+      color: #14213d;
+    }
+  }
+  .announce {
+    background: linear-gradient(#050b16, #0d3b66);
+    color: #fff;
+    border: 0;
+    a,
+    strong {
+      color: #ffb85c;
+    }
+    button {
+      color: #fff;
+    }
+  }
+  .menu {
+    box-shadow: 0 4px 12px rgb(0 0 0 / 6%);
+    border: 0;
+  }
+  .hero {
+    background: radial-gradient(circle at 80% 50%, #1b4f86, #0b1d33);
+    color: #fff;
+    .hero-image {
+      background: #fff;
+      border-radius: 16px;
+      padding: 12px;
+    }
+    .hero-nav button {
+      color: #fff;
+    }
+  }
+  .home section > h2 {
+    color: var(--accent);
+  }
+  .card {
+    transition:
+      transform 0.15s,
+      box-shadow 0.15s;
+    &:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 28px rgb(13 59 102 / 16%);
+    }
+  }
+  .card-body,
+  .card-actions {
+    text-align: center;
+    align-items: center;
+    justify-content: center;
+  }
+  .site-footer {
+    background: #0b0f17;
+    color: #fff;
+    a,
+    button {
+      color: #fff;
+    }
+    .newsletter .btn {
+      background: var(--accent);
+    }
+    input {
+      color: #111;
+      background: #fff;
+    }
+  }
+}
